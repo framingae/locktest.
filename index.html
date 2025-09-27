@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>locktest | Portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="assets/profile.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+/* ... (El CSS permanece igual) ... */
+</style>
+</head>
+<body>
+<!-- BACKGROUNDS -->
+<div class="bg">
+  <canvas id="bgParticles"></canvas>
+  <div id="bgAurora"><div class="aur" id="a1"></div><div class="aur" id="a2"></div><div class="aur" id="a3"></div></div>
+  <div id="bgCar">
+    <div class="wash"></div>
+    <div class="smoke s1"></div><div class="smoke s2"></div><div class="smoke s3"></div>
+    <div class="car-img"></div>
+    <div class="vignette"></div>
+  </div>
+  <div id="bgImage" class="bg-image"></div>
+</div>
+
+<!-- ENTRY -->
+<div id="entry" class="entry">
+  <div class="entry-box">
+    <h1 class="entry-title">BestArcher_</h1>
+    <p class="entry-sub">CLICK ANYWHERE TO ENTER</p>
+    <div class="entry-ring"></div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="brand">
+    <span>BestArcher_</span>
+    <span class="ig-verified"></span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button id="openSettings" class="btn small" type="button"><i class="fa-solid fa-gear"></i> Settings</button>
+    <button id="toggleDebug" class="btn small" type="button" hidden><i class="fa-solid fa-bug"></i> Debug</button>
+    <div class="mode-toggle-bar">
+      <button id="toggleClean" class="mode-btn" type="button" title="Clean Mode"><i class="fa-solid fa-eye-slash"></i> Clean</button>
+      <button id="toggleStream" class="mode-btn" type="button" title="Streaming Mode"><i class="fa-solid fa-tower-broadcast"></i> Stream</button>
+      <button id="toggleLogoFit" class="mode-btn" type="button" title="Logos Cover"><i class="fa-solid fa-square"></i> Logos</button>
+    </div>
+  </div>
+</nav>
+
+<div class="badge-mode" id="modeBadge" style="display:none;position:fixed;top:70px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:20px;font-size:.62rem;font-weight:600;letter-spacing:.6px;z-index:60;">STREAM MODE</div>
+
+<main class="page" id="appRoot">
+
+  <!-- HERO -->
+  <header class="hero card">
+    <div class="avatar-wrap">
+      <img class="avatar" src="assets/profile.jpg" alt="Perfil" onerror="this.src='assets/profile.jpg'">
+    </div>
+    <div>
+      <h1 class="name">BestArcher_ <span class="status-dot-inline"></span> <span class="ig-verified"></span></h1>
+      <p class="bio">Learning the best SS method · SS Verify Experience · SS Manager Experience · Staff on DynamicPvP</p>
+
+      <div class="social-hub" id="socialHub">
+        <div class="social-icons">
+          <a class="icon-btn" href="https://namemc.com/profile/BestArcher_" target="_blank"><i class="fa-solid fa-user"></i></a>
+          <a class="icon-btn" href="https://www.instagram.com/tomas_attanzio/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a class="icon-btn" href="https://discord.com/users/1159617478725480580" target="_blank"><i class="fa-brands fa-discord"></i></a>
+          <a class="icon-btn" href="https://github.com/locktest" target="_blank"><i class="fa-brands fa-github"></i></a>
+          <a class="icon-btn" href="https://www.paypal.com/paypalme/my/profile" target="_blank"><i class="fa-brands fa-paypal"></i></a>
+          <a class="icon-btn" href="https://www.tiktok.com/@tomasattanzio" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+          <a class="icon-btn" href="https://www.youtube.com/@144_hz" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+          <button class="icon-btn" data-copy="tomasattanzioc@gmail.com" title="Copiar correo"><i class="fa-solid fa-envelope"></i></button>
+        </div>
+
+        <div class="social-grid" id="socialGrid">
+          <div class="s-card" data-copy="BestArcher_">
+            <div class="s-thumb"><img src="assets/social/discord.png" onerror="this.remove()"></div>
+            <span>Discord ID</span><small>Copiar</small>
+          </div>
+          <a class="s-card" href="https://github.com/locktest" target="_blank">
+            <div class="s-thumb"><img src="assets/social/github.png" onerror="this.remove()"></div>
+            <span>GitHub</span><small>Perfil</small>
+          </a>
+          <a class="s-card" href="https://www.instagram.com/tomas_attanzio/" target="_blank">
+            <div class="s-thumb"><img src="assets/social/instagram.png" onerror="this.remove()"></div>
+            <span>Instagram</span><small>Ver</small>
+          </a>
+            <a class="s-card" href="https://www.paypal.com/paypalme/my/profile" target="_blank">
+            <div class="s-thumb"><img src="assets/social/paypal.png" onerror="this.remove()"></div>
+            <span>PayPal</span><small>Support</small>
+          </a>
+          <a class="s-card" href="https://namemc.com/profile/BestArcher_" target="_blank">
+            <div class="s-thumb"><img src="assets/social/namemc.png" onerror="this.remove()"></div>
+            <span>NameMC</span><small>Skin</small>
+          </a>
+          <a class="s-card" href="https://www.tiktok.com/@tomasattanzio" target="_blank">
+            <div class="s-thumb"><img src="assets/social/tiktok.png" onerror="this.remove()"></div>
+            <span>TikTok</span><small>Perfil</small>
+          </a>
+          <a class="s-card" href="https://www.youtube.com/@144_hz" target="_blank">
+            <div class="s-thumb"><img src="assets/social/youtube.png" onerror="this.remove()"></div>
+            <span>YouTube</span><small>Channel</small>
+          </a>
+          <div class="s-card" data-copy="tomasattanzioc@gmail.com">
+            <div class="s-thumb"><img src="assets/social/email.png" onerror="this.remove()"></div>
+            <span>Email</span><small>Copiar</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats card" id="statsSection">
+    <div class="stat-chip">All Servers <strong>+6</strong></div>
+    <div class="stat-chip">SS Experience <strong>+2 Years</strong></div>
+    <div class="stat-chip">SS Manager Experience <strong>1 Year</strong></div>
+    <div class="stat-chip">Cases Reviewed <strong>120+</strong></div>
+    <div class="stat-chip" id="viewsChip">Views <strong id="viewsValue">—</strong></div>
+  </section>
+
+  <!-- SERVERS -->
+  <!-- ... el resto del HTML permanece igual ... -->
+</main>
+<!-- ... el resto del HTML permanece igual ... -->
+</body>
+</html>
